@@ -1,6 +1,13 @@
 # zinx-ui
 
-Wspólne wartości (tokens.css) i ogólne zasady dla elementów (base.css) dla aplikacji ZINX.
+Wspólne wartości (`tokens.css`) i ogólne zasady dla elementów (`base.css`) dla aplikacji ZINX.
+
+## Motywy
+
+- **Jasny** (domyślny) i **ciemny**. Użytkownik wybiera, a wybór jest zapamiętywany w aplikacji.
+- Ciemny włącza się przez `<html data-theme="dark">`. Gdy atrybutu nie ma, działa ustawienie systemu.
+- `data-theme="light"` zawsze wymusza jasny.
+- Akcent: w ciemnym motywie turkus `#2dd4bf` (wybór właściciela). W jasnym `#0f766e`, bo jaśniejszy turkus nie spełnia kontrastu 4.5:1 na białym tle.
 
 ## Użycie
 
@@ -19,3 +26,5 @@ import '../../zinx-ui/base.css'
 - `base.css` korzysta wyłącznie ze zmiennych z `tokens.css`.
 - Nadpisania dla konkretnej aplikacji (np. inny akcent) idą do `app.css` w tej aplikacji. Tylko zmienne, bez nowych kolorów wpisanych na sztywno.
 - Układ i wymiary poszczególnych ekranów zostają w CSS tej aplikacji.
+- Tekst na tle musi mieć kontrast co najmniej 4.5:1 w obu motywach.
+- Styl płaski: bez cieni i gradientów dla zwykłych elementów. Wyróżnienie robią tło z `--accent-soft` i obramowanie `--accent-line`.
