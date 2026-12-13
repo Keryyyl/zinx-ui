@@ -1,0 +1,8 @@
+{
+  "name": "zinx-ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Wspólne tokeny i podstawowe style dla aplikacji ZINX",
+  "files": ["tokens.css", "base.css", "README.md"],
+  "license": "UNLICENSED"
+}
