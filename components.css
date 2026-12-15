@@ -130,3 +130,144 @@
   margin-top: 0;
   padding: 0;
 }
+
+/* ===== okno ustawień (komponent SettingsDialog.tsx), wzór z ZIM ===== */
+.zx-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+}
+.zx-settings {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  width: min(760px, calc(100vw - 32px));
+  height: min(560px, calc(100vh - 32px));
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+.zx-settings-nav {
+  padding: 16px 10px;
+  border-right: 1px solid var(--border);
+  background: var(--sidebar);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.zx-settings-nav h2 {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  margin: 0 10px 12px;
+}
+.zx-settings-view {
+  display: block;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--font-size-md);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--duration-fast);
+}
+.zx-settings-view:hover {
+  background: var(--hover);
+}
+.zx-settings-view.is-active {
+  background: var(--selected);
+}
+.zx-settings-body {
+  position: relative;
+  padding: 20px 28px;
+  overflow: auto;
+  color: var(--text);
+}
+.zx-settings-body h3 {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 8px 0 12px;
+}
+.zx-settings-body h3 ~ h3 {
+  margin-top: 28px;
+}
+.zx-settings-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--muted);
+  font-size: var(--font-size-md);
+  cursor: pointer;
+}
+.zx-settings-close:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+/* ===== przycisk tylko z ikoną, z podpowiedzią po najechaniu (data-tip) ===== */
+.zx-icon-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    color var(--duration-fast),
+    background var(--duration-fast);
+}
+.zx-icon-btn:hover,
+.zx-icon-btn:focus-visible {
+  color: var(--text);
+  background: var(--hover);
+}
+.zx-icon-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  background: none;
+}
+.zx-icon-btn[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+  box-shadow: var(--shadow-float);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast);
+  z-index: 20;
+}
+.zx-icon-btn[data-tip]:hover::after,
+.zx-icon-btn[data-tip]:focus-visible::after {
+  opacity: 1;
+}
