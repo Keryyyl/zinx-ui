@@ -376,3 +376,46 @@
   font-size: var(--font-size-sm);
   margin: 2px 0 0;
 }
+
+/* ===== wybór z kilku opcji (Język, częstotliwość) ===== */
+.zx-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 10px;
+}
+.zx-seg button {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.zx-seg button:hover {
+  background: var(--hover);
+}
+.zx-seg button[aria-checked='true'],
+.zx-seg button.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.zx-language {
+  padding-bottom: 8px;
+}
+
+/* ===== wiersz z polem i przyciskiem w Ustawieniach ===== */
+.settings-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.settings-inline input {
+  flex: 1;
+  min-width: 160px;
+}
