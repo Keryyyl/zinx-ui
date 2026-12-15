@@ -1,6 +1,6 @@
 # zinx-ui
 
-Wspólne wartości (`tokens.css`) i ogólne zasady dla elementów (`base.css`) dla aplikacji ZINX.
+Wspólne wartości (`tokens.css`), ogólne zasady dla elementów (`base.css`), wspólne komponenty (`components.css`) i wybór motywu (`theme.ts`) dla aplikacji ZINX.
 
 ## Motywy
 
@@ -16,6 +16,10 @@ W punkcie wejścia aplikacji, przed jej własnymi stylami:
 ```ts
 import '../../zinx-ui/tokens.css'
 import '../../zinx-ui/base.css'
+import '../../zinx-ui/components.css'
+import { initTheme } from '../../zinx-ui/theme'
+
+initTheme() // przed renderowaniem
 ```
 
 Ścieżka zależy od miejsca pakietu. Docelowo aplikacje będą go importować jako zależność `file:`.
@@ -23,7 +27,7 @@ import '../../zinx-ui/base.css'
 ## Zasady
 
 - `tokens.css` zawiera tylko wartości i nazwy semantyczne. Bez nazw aplikacji i bez wymiarów konkretnych ekranów.
-- `base.css` korzysta wyłącznie ze zmiennych z `tokens.css`.
+- `base.css` i `components.css` korzystają wyłącznie ze zmiennych z `tokens.css`. Klasy komponentów mają prefiks `zx-`.
 - Nadpisania dla konkretnej aplikacji (np. inny akcent) idą do `app.css` w tej aplikacji. Tylko zmienne, bez nowych kolorów wpisanych na sztywno.
 - Układ i wymiary poszczególnych ekranów zostają w CSS tej aplikacji.
 - Tekst na tle musi mieć kontrast co najmniej 4.5:1 w obu motywach.

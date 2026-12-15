@@ -1,0 +1,132 @@
+/* ZINX UI: wspólne komponenty. Każda klasa zaczyna się od `zx-`, żeby nie kolidować
+   z klasami aplikacji. Używa wyłącznie zmiennych z tokens.css. */
+
+/* ===== przyciski ===== */
+.zx-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--font-size-md);
+  cursor: pointer;
+  transition: background var(--duration-fast), border-color var(--duration-fast);
+}
+.zx-btn:hover {
+  background: var(--surface-2);
+}
+.zx-btn-primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--on-accent);
+}
+.zx-btn-primary:hover {
+  background: var(--accent);
+  filter: brightness(1.06);
+}
+.zx-btn-danger {
+  color: var(--danger);
+}
+
+/* ===== pola formularzy ===== */
+.zx-input {
+  font: inherit;
+  font-size: var(--font-size-md);
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+}
+.zx-input::placeholder {
+  color: var(--muted);
+}
+.zx-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+  border-color: transparent;
+}
+
+/* ===== skróty klawiszowe ===== */
+.zx-kbd {
+  display: inline-block;
+  min-width: 18px;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* ===== przełącznik segmentowy (np. motyw: systemowy / jasny / ciemny) ===== */
+.zx-segmented {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+.zx-segmented button {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+.zx-segmented button:hover {
+  color: var(--text);
+}
+.zx-segmented button[aria-pressed='true'] {
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+/* ===== warstwa pływająca (menu, paleta poleceń, okno) ===== */
+.zx-float {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-float);
+}
+
+/* ===== przełącznik motywu (komponent ThemeSwitch.tsx) ===== */
+.zx-theme-switch {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 10px;
+  margin-top: 16px;
+}
+.zx-theme-label {
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+}
+.zx-theme-switch .zx-segmented {
+  display: flex;
+}
+.zx-theme-switch .zx-segmented button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 4px 2px;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.zx-theme-switch.is-compact {
+  margin-top: 0;
+  padding: 0;
+}
