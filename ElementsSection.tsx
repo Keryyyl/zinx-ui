@@ -1,3 +1,4 @@
+import { tShared } from './i18nShared'
 /** Jeden element do pokazania albo schowania w menu aplikacji */
 export interface UiElement {
   id: string
@@ -23,8 +24,8 @@ export default function ElementsSection({
 }): JSX.Element {
   return (
     <div className="zx-elements">
-      <h3>Widoki w menu</h3>
-      <p className="zx-muted-text">Wyłączony widok znika z menu. Dane nie są kasowane, a widok możesz włączyć w każdej chwili.</p>
+      <h3>{tShared('Widoki w menu')}</h3>
+      <p className="zx-muted-text">{tShared('Wyłączony widok znika z menu. Dane nie są kasowane, a widok możesz włączyć w każdej chwili.')}</p>
       <ul className="zx-element-list">
         {elements.map((e) => (
           <li key={e.id} className="zx-element-row">

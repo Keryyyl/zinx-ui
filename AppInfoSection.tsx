@@ -1,3 +1,4 @@
+import { tShared } from './i18nShared'
 import type { ReactNode } from 'react'
 
 /** Aplikacje ekosystemu ZINX z krótkim opisem (do sekcji o systemie) */
@@ -31,19 +32,19 @@ export default function AppInfoSection({
       <header className="zx-about-head">
         <h3>{name}</h3>
         <p className="zx-about-full">{fullName}</p>
-        <p className="zx-muted-text">Wersja {version} · część ekosystemu ZINX</p>
+        <p className="zx-muted-text">{tShared('Wersja')} {version} · {tShared('część ekosystemu ZINX')}</p>
       </header>
       <p className="zx-about-lead">{lead}</p>
       {children}
       <section className="zx-about-zinx">
         <h4>ZINX: Zero Interactions Needed</h4>
         <p className="zx-muted-text">
-          ZINX to zestaw małych aplikacji na macOS, które dzielą jeden wygląd i jeden sposób obsługi. Każda robi jedną rzecz, a dane zostają na tym komputerze.
+          {tShared('ZINX to zestaw małych aplikacji na macOS, które dzielą jeden wygląd i jeden sposób obsługi. Każda robi jedną rzecz, a dane zostają na tym komputerze.')}
         </p>
         <ul>
           {ZINX_APPS.map((a) => (
             <li key={a.name}>
-              <strong>{a.name}</strong> <span className="zx-muted-text">· {a.fullName} · {a.text}</span>
+              <strong>{a.name}</strong> <span className="zx-muted-text">· {a.fullName} · {tShared(a.text)}</span>
             </li>
           ))}
         </ul>

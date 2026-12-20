@@ -1,3 +1,4 @@
+import { tShared } from './i18nShared'
 import { useState } from 'react'
 import { getLang, setLang, type Lang } from './lang'
 
@@ -15,12 +16,14 @@ export default function LanguageSection(): JSX.Element {
   const choose = (next: Lang): void => {
     setLang(next)
     setState(next)
+    // tłumaczenia czytane są przy renderowaniu, więc odświeżamy okno
+    window.location.reload()
   }
   return (
     <div className="zx-language">
-      <h3>Język</h3>
-      <p className="zx-muted-text">Język interfejsu. Tłumaczenie na angielski jest w przygotowaniu, wybór zapisuje się od razu.</p>
-      <div className="zx-seg" role="radiogroup" aria-label="Język">
+      <h3>{tShared('Język')}</h3>
+      <p className="zx-muted-text">{tShared('Język interfejsu. Zmiana odświeża okno.')}</p>
+      <div className="zx-seg" role="radiogroup" aria-label={tShared('Język')}>
         {OPTIONS.map((o) => (
           <button
             key={o.id}

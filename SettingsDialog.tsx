@@ -1,3 +1,4 @@
+import { tShared } from './i18nShared'
 import { useEffect, useState, type ReactNode } from 'react'
 
 /** Jeden dział ustawień: lewa kolumna ma przycisk, prawa pokazuje treść */
@@ -13,7 +14,7 @@ export interface SettingsSection {
  * Działy i ich treść podaje aplikacja; wygląd okna jest wspólny dla wszystkich aplikacji ZINX.
  */
 export default function SettingsDialog({
-  title = 'Ustawienia',
+  title = tShared('Ustawienia'),
   sections,
   initialId,
   onClose
@@ -52,7 +53,7 @@ export default function SettingsDialog({
           ))}
         </nav>
         <section className="zx-settings-body">
-          <button type="button" className="zx-settings-close" onClick={onClose} aria-label="Zamknij">
+          <button type="button" className="zx-settings-close" onClick={onClose} aria-label={tShared('Zamknij')}>
             ✕
           </button>
           {active?.render()}
